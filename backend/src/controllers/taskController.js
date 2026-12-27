@@ -1,6 +1,6 @@
-﻿const taskService = require("../services/taskService");
+const taskService = require("../services/taskService");
 
-async function getAllTasks(req, res) {
+async function getAllTasks(_req, res) {
   const tasks = await taskService.getAllTasks();
   res.status(200).json({ success: true, data: tasks });
 }

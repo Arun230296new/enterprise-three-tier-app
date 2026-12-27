@@ -22,7 +22,8 @@ function Dashboard() {
       setTasks(data);
     } catch (err) {
       setError(
-        err.response?.data?.message || "Unable to load tasks. Check the backend connection."
+        err.response?.data?.message ||
+        "Unable to load tasks. Check the backend connection."
       );
     } finally {
       setLoading(false);
@@ -39,8 +40,10 @@ function Dashboard() {
       setError("");
       const createdTask = await createTask(task);
       setTasks((current) => [createdTask, ...current]);
+      return true;
     } catch (err) {
       setError(err.response?.data?.message || "Unable to create task.");
+      return false;
     } finally {
       setSubmitting(false);
     }
@@ -62,9 +65,7 @@ function Dashboard() {
   async function handleDeleteTask(id) {
     const confirmed = window.confirm("Are you sure you want to delete this task?");
 
-    if (!confirmed) {
-      return;
-    }
+    if (!confirmed) return;
 
     try {
       setError("");

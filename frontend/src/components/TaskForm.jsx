@@ -1,18 +1,20 @@
 function TaskForm({ onSubmit, submitting }) {
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    onSubmit({
+    const created = await onSubmit({
       title: formData.get("title"),
       description: formData.get("description"),
       status: formData.get("status"),
       priority: formData.get("priority")
     });
 
-    form.reset();
+    if (created) {
+      form.reset();
+    }
   }
 
   return (

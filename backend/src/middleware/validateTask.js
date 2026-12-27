@@ -1,7 +1,10 @@
-﻿function validateTask(req, res, next) {
+const allowedStatuses = ["pending", "in_progress", "completed"];
+const allowedPriorities = ["low", "medium", "high"];
+
+function validateTask(req, res, next) {
   const { title, description, status, priority } = req.body;
 
-  if (!title || typeof title !== "string" || !title.trim()) {
+  if (typeof title !== "string" || !title.trim()) {
     return res.status(400).json({
       success: false,
       message: "A valid task title is required"
@@ -22,16 +25,14 @@
     });
   }
 
-  if (status !== undefined &&
-      !["pending", "in_progress", "completed"].includes(status)) {
+  if (status !== undefined && !allowedStatuses.includes(status)) {
     return res.status(400).json({
       success: false,
       message: "Invalid task status"
     });
   }
 
-  if (priority !== undefined &&
-      !["low", "medium", "high"].includes(priority)) {
+  if (priority !== undefined && !allowedPriorities.includes(priority)) {
     return res.status(400).json({
       success: false,
       message: "Invalid task priority"
@@ -42,4 +43,18 @@
   next();
 }
 
+function validateTaskId(req, res, next) {
+  const id = req.params.id;
+
+  if (!/^[1-9]\d*$/.test(id)) {
+    return res.status(400).json({
+      success: false,
+      message: "A valid task ID is required"
+    });
+  }
+
+  next();
+}
+
 module.exports = validateTask;
+module.exports.validateTaskId = validateTaskId;
