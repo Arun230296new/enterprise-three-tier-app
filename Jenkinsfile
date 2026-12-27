@@ -114,7 +114,7 @@ pipeline {
                         cat > "$WORKSPACE/gitops-askpass.sh" <<'ASKPASS'
 #!/bin/sh
 case "$1" in
-    *Username*) printf '%s\n' "x-access-token" ;;
+    *Username*) printf '%s\n' "Arun230296new" ;;
     *Password*) printf '%s\n' "$GITHUB_TOKEN" ;;
 esac
 ASKPASS
