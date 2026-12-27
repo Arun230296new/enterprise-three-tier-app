@@ -22,9 +22,9 @@ async function createTask(task) {
      VALUES (?, ?, ?, ?)`,
     [
       task.title,
-      task.description || null,
-      task.status || "pending",
-      task.priority || "medium"
+      task.description ?? null,
+      task.status ?? "pending",
+      task.priority ?? "medium"
     ]
   );
 
@@ -32,15 +32,30 @@ async function createTask(task) {
 }
 
 async function updateTask(id, task) {
+  const existingTask = await getTaskById(id);
+
+  if (!existingTask) {
+    return null;
+  }
+
+  const updatedTask = {
+    title: task.title,
+    description: task.description !== undefined
+      ? task.description
+      : existingTask.description,
+    status: task.status ?? existingTask.status,
+    priority: task.priority ?? existingTask.priority
+  };
+
   await executeQuery(
     `UPDATE tasks
      SET title = ?, description = ?, status = ?, priority = ?
      WHERE id = ?`,
     [
-      task.title,
-      task.description || null,
-      task.status || "pending",
-      task.priority || "medium",
+      updatedTask.title,
+      updatedTask.description,
+      updatedTask.status,
+      updatedTask.priority,
       id
     ]
   );
